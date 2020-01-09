@@ -44,3 +44,26 @@ uint32_t* base_pointer;
 /* 48 */ &&L_NOP,   /* 49 */ &&L_CALLD, /* 4a */ &&L_NOP,    /* 4b */ &&L_NOP,
 /* 4c */ &&L_SELF,  /* 4d */ &&L_NOP,   /* 4e */ &&L_NOP,    /* 4f */ &&L_NOP,
 ```
+## Type(Unimplemented)
+- number
+- address<T>
+- character
+- array<T> = structure{ number length, address<T> body }
+- structure{...}
+## Call Stack
+```cpp
+CASE(CALL) {
+    push((uint32_t) base_pointer);
+    base_pointer = stack_pointer;
+    for (uint32_t u; u < pc->operand2; u++) push(0u);
+    push((uint32_t) pc);
+    push((uint32_t) &registers[pc->operand0]);
+    pc = (instruction*) functions + pc->operand1;
+} JUMP;
+CASE(RET) {
+    *(uint32_t*) pop() = registers[pc->operand0];
+    pc = (instructions*) pop();
+    stack_pointer = base_pointer;
+    base_pointer = (uint32_t*) pop();
+} JUMP;
+```
