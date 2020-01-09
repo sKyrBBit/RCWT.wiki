@@ -17,7 +17,7 @@ vector<uint32_t> constant_pool;
 uint32_t* stack_pointer;
 uint32_t* base_pointer;
 ```
-## Instruction Set
+## Instruction Set(Unimplemented)
 ```
 /* 00 */ &&L_NOP,   /* 01 */ &&L_EXIT,  /* 02 */ &&L_DEBUG,  /* 03 */ &&L_NOP,
 /* 04 */ &&L_NOP,   /* 05 */ &&L_NOP,   /* 06 */ &&L_NOP,    /* 07 */ &&L_NOP,
@@ -67,3 +67,17 @@ CASE(RET) {
     base_pointer = (uint32_t*) pop();
 } JUMP;
 ```
+|stack frame|
+|:-:|
+|back|
+|...|
+|retval(sp)|
+|retaddr|
+|...|
+|locals[1]|
+|locals[0]|
+|ebp(bp)|
+|args[0]|
+|args[1]|
+|...|
+|front|
