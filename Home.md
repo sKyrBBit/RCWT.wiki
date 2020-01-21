@@ -10,12 +10,15 @@ and whose instruction-set are
 - **T**hree-Addressed Code
 ## Contents
 ```cpp
-vector<uint32_t> call_stack;
+vector<uint32_t> stack;
+uint32_t* heap;
 vector<uint32_t> registers;
-vector<uint32_t> functions;
+vector<vm_function*> vm_functions;
 vector<uint32_t> constant_pool;
 uint32_t* stack_pointer;
 uint32_t* base_pointer;
+uint32_t* free_pointer;
+uint32_t* limit_pointer;
 ```
 ## Instruction Set(Unimplemented)
 ```
