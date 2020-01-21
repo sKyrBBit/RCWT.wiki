@@ -20,6 +20,7 @@ uint32_t* base_pointer;
 uint32_t* free_pointer;
 uint32_t* limit_pointer;
 ```
+- JIT Compiler(Windows, Linux: x86)
 ## Instruction Set(Unimplemented)
 ```
 /* 00 */ &&L_NOP,   /* 01 */ &&L_EXIT,  /* 02 */ &&L_DEBUG,  /* 03 */ &&L_NOP,
